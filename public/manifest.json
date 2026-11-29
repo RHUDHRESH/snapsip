@@ -1,0 +1,18 @@
+{
+  "name": "SnapSip — Menu Shazam & Barista Waste Radar",
+  "short_name": "SnapSip",
+  "description": "Snap a café menu, dial your Kick/Sweet/Vibe, get a 1-tap barista ticket — while powering a live Flavor Demand & Waste Radar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F0C0A",
+  "theme_color": "#D97706",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  /* Perceptually uniform OKLCH functional color roles (Impeccable Design System) */
+  --surface-canvas: oklch(15.2% 0.011 52);
+  --surface-elevated: oklch(19.2% 0.014 52);
+  --surface-sunken: oklch(12.2% 0.009 50);
+  --surface-ticket: oklch(97.4% 0.013 84);
+  --surface-ticket-ink: oklch(18% 0.016 50);
+
+  --ink-primary: oklch(95.5% 0.011 76);
+  --ink-secondary: oklch(78.5% 0.021 68);
+  --ink-muted: oklch(63% 0.019 62);
+
+  --accent-crema: oklch(75.5% 0.162 68);
+  --accent-crema-hover: oklch(80% 0.155 72);
+  --accent-crema-ink: oklch(16% 0.018 52);
+
+  --accent-matcha: oklch(73% 0.142 158);
+  --accent-matcha-soft: oklch(73% 0.142 158 / 0.14);
+  --accent-matcha-ink: oklch(16% 0.024 158);
+
+  --status-danger: oklch(68% 0.175 26);
+  --status-danger-soft: oklch(68% 0.175 26 / 0.14);
+
+  --border-hairline: oklch(95% 0.015 70 / 0.1);
+  --border-subtle: oklch(95% 0.015 70 / 0.16);
+  --border-accent: oklch(75.5% 0.162 68 / 0.42);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-crema);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile espresso-dial range slider */
+input[type="range"].snapsip-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].snapsip-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--ink-primary);
+  border: 3px solid var(--accent-crema);
+  box-shadow: 0 2px 10px oklch(0% 0 0 / 0.55);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].snapsip-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].snapsip-slider::-webkit-slider-thumb:active {
+  transform: scale(1.04);
+}
+
+input[type="range"].snapsip-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--ink-primary);
+  border: 3px solid var(--accent-crema);
+  box-shadow: 0 2px 10px oklch(0% 0 0 / 0.55);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Serrated thermal café receipt edge */
+.ticket-serration-top {
+  height: 10px;
+  background-image: radial-gradient(
+    circle at 9px 0,
+    transparent 5.5px,
+    var(--surface-ticket) 6px
+  );
+  background-size: 18px 10px;
+  background-repeat: repeat-x;
+}
+
+.ticket-serration-bottom {
+  height: 10px;
+  background-image: radial-gradient(
+    circle at 9px 10px,
+    transparent 5.5px,
+    var(--surface-ticket) 6px
+  );
+  background-size: 18px 10px;
+  background-repeat: repeat-x;
+}
+
+/* GPU-composited motion only (transform + opacity) */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(260px);
+    opacity: 0;
+  }
+}
+
+@keyframes ticket-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-ticket-reveal {
+  animation: ticket-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep,
+  .animate-ticket-reveal,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
